@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: lrn-rs
+  labels:
+    name: lrn
+    app: chumma
+spec:
+  selector:
+    matchLabels:
+      type: server
+  replicas: 3
+  template:
+    metadata:
+      name: nginx-pod-rs
+      labels:
+        type: server
+        name: nginx
+        purpose: learn
+    spec:
+      containers:
+      - name: mynginx
+        image: nginx

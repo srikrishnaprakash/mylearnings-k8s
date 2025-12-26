@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: myws
+  name: mywsdep
+template:
+  metadata:
+    labels:
+      app: myws
+  spec:
+    containers:
+    - image: httpd:latest
+      imagePullPolicy: Always
+      name: myws
+      resources:
+        limits:
+          cpu: 500m
+          memory: 128Mi
+        requests:
+          cpu: 250m
+          memory: 128Mi
+      ports:
+        - containerPort: 80

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginxpd
+  labels:
+    type: webserver
+    tier: frontend
+    purpose: learning
+    cluster: dockerdtp
+    os: windows11
+spec:
+  containers:
+    - name: nginxcon
+      image: nginx:latest
+      resources:
+        limits:
+          memory: 256Mi
+          cpu: "0.5"
+        requests:
+          memory: 128Mi
+          cpu: "0.3"

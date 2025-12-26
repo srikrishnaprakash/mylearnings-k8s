@@ -1,0 +1,33 @@
+Switch between namespaces
+  kctl config set-context --current --namespace=<insert-namespace-name-here>
+  kctl config set-context --current --namespace=<NAMESPACE NAME>
+  kctl config view --minify
+View Cluster configurations
+  kctl config view --minify | grep namespace:
+View API Resources
+  kctl api-resources --namespaced=true
+Pods
+  kctl run nginx --image=nginx 
+  kctl run nginx --image=nginx --dry-run=client
+  kctl run -i -t busybox --image=busybox --restart=Never
+  kctl run nginx --image=nginx --command -- <cmd> <arg1> ... <argN>
+  kctl run mybb --image=busybox:1.37 --command -- echo "Hello world!"
+  kctl run mybb --image=busybox:1.37 -l="focus=labels" --command -- echo "Hello world!"
+  kctl run --help
+  kctl port <podname>
+  kctl get events -o wide
+  # Not in a namespace
+  kctl api-resources --namespaced=false
+  #Create pod yaml file without creating the pod using imperative command
+  kctl create nginx2 --image=nginx --dry-run=client -o yaml
+  #field selector to narrow down pod selection
+  kctl get po --show-labels
+  kctl get pods --selector app=App1  
+  kctl get pods --field-selector status.phase=Running
+  kctl get statefulsets,services --all-namespaces --field-selector metadata.namespace!=default
+  kc describe pod -n <namespace> -- Describes all pods under the given namespace
+  kc edit pod <podname> -n <namespace> -- Work Practice
+  kctl logs <object name>
+  kctl scale --replicas=2 rs/new-replica-set
+  kctl exec -i -t -n kube-system pod/kube-proxy-nrjx8 -- sh
+  kctl get pods -o custom-columns="NAME:.metadata.name,PRIORITY:.spec.priorityClassName"

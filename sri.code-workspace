@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"editor.fontFamily": "'Fira Code Retina'",
+		"editor.fontSize": 16,
+		"editor.minimap.enabled": false,
+		"editor.fontWeight": "Regular",
+		"editor.tabSize": 2,
+    "editor.stickyScroll.enabled": false,
+		"workbench.tree.enableStickyScroll": "disabled",
+		"window.zoomLevel": 0,
+    "terminal.integrated.fontSize":16
+	}
+}

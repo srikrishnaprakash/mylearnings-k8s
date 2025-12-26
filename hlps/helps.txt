@@ -1,0 +1,23 @@
+For every object available in K8S, there is a controller in Controller Manager
+Pod, Job, Node, Repliaset, Replication, Deployment, Container, Service, CronJob, Namespace,
+Statefulset, Endpoint, PV and ServiceAccount.
+Node Controller, Route Controller and Service Controller
+
+#Container Runtime Interface
+The Container Runtime Interface (CRI) is the main protocol for the communication between the kubelet and Container Runtime.
+The Kubernetes Container Runtime Interface (CRI) defines the main gRPC protocol for the communication between the cluster components kubelet and container runtime.
+
+https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
+https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
+https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+https://kubernetes.io/blog/2017/03/advanced-scheduling-in-kubernetes/
+https://github.com/kubernetes/community/blob/master/contributors/devel/sig-scheduling/scheduling_code_hierarchy_overview.md
+
+https://github.com/rohitg00/DevOps_Books/tree/main
+https://github.com/larkintuckerllc/k8s-cka-tutorial
+https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html
+https://kubernetes.io/docs/concepts/cluster-administration/networking/#how-to-implement-the-kubernetes-networking-model
+
+
+To scale replica set
+

@@ -1,0 +1,116 @@
+# Please edit the object below. Lines beginning with a '#' will be ignored,
+# and an empty file will abort the edit. If an error occurs while saving this file will be
+# reopened with the relevant failures.
+#
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"first":"yes","name":"snginx","stage":"learning"},"name":"snginx","namespace":"stg-tensai"},"spec":{"containers":[{"image":"nginx:latest","name":"snginx-ctn","resources":{"limits":{"cpu":"500m","memory":"128Mi"}}}]}}
+  creationTimestamp: "2022-05-28T12:13:19Z"
+  labels:
+    first: "yes"
+    name: snginx
+    stage: learning
+  name: snginx
+  namespace: stg-tensai
+  resourceVersion: "29108214"
+  uid: 67c4666d-d8ce-4d94-a469-94ed9b2df5b1
+spec:
+  containers:
+  - image: nginx:latest
+    imagePullPolicy: Always
+    name: snginx-ctn
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 500m
+        memory: 128Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-7nc6l
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: aks-agentpool-38300537-vmss000002
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - name: kube-api-access-7nc6l
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: "2022-05-28T12:13:31Z"
+    lastTransitionTime: "2022-05-28T12:13:19Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: "2022-05-28T12:13:31Z"
+    lastTransitionTime: "2022-05-28T12:13:31Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: "2022-05-28T12:13:31Z"
+    lastTransitionTime: "2022-05-28T12:13:31Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: "2022-05-28T12:13:31Z"
+    lastTransitionTime: "2022-05-28T12:13:19Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://043f04fb42f95f2b58f6c380c5ca8751589e9cf04812cd47b08d1324a447f2fc
+    image: docker.io/library/nginx:latest
+    imageID: docker.io/library/nginx@sha256:6860de7bf5f04336790fd390019a1ad7d8afb17b1066b9a6549f0c7cc0cdd894
+    lastState: {}
+    name: snginx-ctn
+    ready: true
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2022-05-28T12:13:30Z"
+  hostIP: 10.240.0.6
+  phase: Running
+  podIP: 10.244.0.96
+  podIPs:
+  - ip: 10.244.0.96
+  qosClass: Guaranteed
+  startTime: "2022-05-28T12:13:19Z"

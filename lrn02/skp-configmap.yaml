@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: skp-configmap
+data:
+  DB_HOST: "172.31.10.30:3306"
+  DB_USER: "dbadmin"
+  DB_PASS: "db!2312$#"
+  APP_MODE: "production"
+  APP_CAPACITY: "100%"
+  VAR1: "This is VAR1 from ConfigMap skp-configmap. Thanks SKP"
